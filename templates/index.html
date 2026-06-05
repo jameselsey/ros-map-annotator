@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ROS Map Annotator</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>ROS Map Annotator</h1>
+        <p>Draw room polygons on a saved ROS occupancy map and export <code>rooms.yaml</code>.</p>
+      </div>
+      <div class="header-actions">
+        <select id="mapSelect"></select>
+        <button id="saveButton">Save YAML</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="workspace">
+        <div class="toolbar">
+          <button id="newRoomButton">New Room</button>
+          <button id="finishRoomButton">Finish Polygon</button>
+          <button id="setPoseButton">Set Nav Pose</button>
+          <button id="undoPointButton">Undo Point</button>
+          <button id="deleteRoomButton">Delete Room</button>
+          <button id="fitButton">Fit</button>
+        </div>
+        <div id="canvasShell">
+          <canvas id="mapCanvas"></canvas>
+        </div>
+      </section>
+
+      <aside>
+        <section>
+          <h2>Room</h2>
+          <label>
+            Name
+            <input id="roomNameInput" type="text" placeholder="kitchen">
+          </label>
+          <label>
+            Nav yaw radians
+            <input id="yawInput" type="number" step="0.01" value="0">
+          </label>
+          <p id="statusText">Load a map to start.</p>
+        </section>
+
+        <section>
+          <h2>Rooms</h2>
+          <ul id="roomList"></ul>
+        </section>
+
+        <section>
+          <h2>Export Preview</h2>
+          <textarea id="yamlPreview" readonly></textarea>
+        </section>
+      </aside>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
